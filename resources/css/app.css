@@ -143,5 +143,12 @@
 }
 
 select {
-    @apply text-black dark:text-white;
+    @apply bg-white text-black border border-gray-300;
+    @apply dark:bg-black dark:text-white dark:border-gray-700;
+    color-scheme: light dark;
+}
+
+select option {
+    @apply bg-white text-black;
+    @apply dark:bg-black dark:text-white;
 }
