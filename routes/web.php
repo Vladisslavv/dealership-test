@@ -7,10 +7,6 @@ use Illuminate\Support\Facades\Route;
 
 Route::inertia('/', 'welcome')->name('home');
 
-// Route::middleware(['auth', 'verified'])->group(function () {
-//    Route::inertia('dashboard', 'dashboard')->name('dashboard');
-// });
-
 Route::get('cars', [CarsController::class, 'index'])->name('cars.index');
 Route::get('cars/create', [CarsController::class, 'create'])->name('cars.create');
 Route::get('cars/{car}', [CarsController::class, 'show'])->name('cars.show');

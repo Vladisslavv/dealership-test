@@ -18,11 +18,11 @@ export default function Pagination({ links}: PaginationProps) {
                         className={`
                             px-3 py-2 border rounded text-sm
                             ${link.active
-                            ? 'bg-black-600 text-white'
-                            : 'bg-white text-gray-700'}
+                            ? 'bg-black text-white cursor-default'
+                            : 'bg-white text-gray-700 hover:bg-black hover:text-white'}
                             ${!link.url
                             ? 'opacity-50 pointer-events-none'
-                            : 'hover:bg-gray-100'}
+                            : ''}
                         `}
                         dangerouslySetInnerHTML={{ __html: link.label }}
                     />

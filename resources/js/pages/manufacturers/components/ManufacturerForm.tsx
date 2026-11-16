@@ -14,7 +14,6 @@ type DealerFormProps = {
 };
 
 export default function ManufacturerForm({ data, errors, handleChange, submit, countries }: DealerFormProps) {
-    console.log(countries);
     return (
         <>
             <form className="mt-6" onSubmit={submit}>

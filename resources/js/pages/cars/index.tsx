@@ -5,7 +5,7 @@ import {router} from "@inertiajs/react";
 import {Card, CardContent, CardFooter, CardHeader} from "@/components/ui/card";
 import Pagination from "@/components/pagination";
 import {Button} from "@/components/ui/button";
-import {Car, PaginationLink} from "@/types/general";
+import {Car, Option, PaginationLink} from "@/types/general";
 
 type Cars = {
     current_page: number;
@@ -26,6 +26,9 @@ type props = {
     cars: Cars,
     manufacturers: [],
     dealers: [],
+    sizes: Option[],
+    fuel: Option[],
+    colors: Option[]
     initialFilters: {
         manufacturer_id?: string | number;
         dealer_id?: string | number;
@@ -35,7 +38,7 @@ type props = {
     }
 };
 
-export default function Index({ cars, manufacturers, dealers, initialFilters }: props) {
+export default function Index({ cars, manufacturers, dealers, initialFilters, colors, fuel, sizes }: props) {
     const [filters, setFilters] = useState({
         manufacturer_id: initialFilters.manufacturer_id ?? '',
         dealer_id: initialFilters.dealer_id ?? '',
@@ -122,32 +125,17 @@ export default function Index({ cars, manufacturers, dealers, initialFilters }: 
                     {
                         id: 'fuel',
                         label: 'Fuel',
-                        options: [
-                            {id: 'petrol', name: 'Petrol'},
-                            {id: 'diesel', name: 'Diesel'},
-                            {id: 'electric', name: 'Electric'},
-                            {id: 'hybrid', name: 'Hybrid'},
-                        ]
+                        options: fuel
                     },
                     {
                         id: 'color',
                         label: 'Color',
-                        options: [
-                            {id: 'black', name: 'Black'},
-                            {id: 'white', name: 'White'},
-                            {id: 'red', name: 'Red'},
-                            {id: 'blue', name: 'Blue'},
-                            {id: 'silver', name: 'Silver'},
-                        ]
+                        options: colors
                     },
                     {
                         id: 'size',
                         label: 'Size',
-                        options: [
-                            {id: 'small', name: 'Small'},
-                            {id: 'medium', name: 'Medium'},
-                            {id: 'large', name: 'Large'},
-                        ]
+                        options: sizes
                     },
                 ]}
                 onFilterChange={handleFilterChange}
@@ -156,10 +144,10 @@ export default function Index({ cars, manufacturers, dealers, initialFilters }: 
             />
 
             <h3 className="text-center mt-5">Cars:</h3>
-            <div className='grid gap-4 grid-cols-3 mx-auto my-0 mt-10 mb-6'>
+            <div className='grid gap-4 md:grid-cols-2 lg:grid-cols-3 px-2 mx-auto my-0 mt-10 mb-6'>
                 {
                     cars.data.map(car => (
-                        <Card className="min-w-[400px]">
+                        <Card className="xxl:min-w-[400px]" key={car.id}>
                             <CardHeader>
                                 {car.manufacturer?.name} {car.model}
                             </CardHeader>

@@ -22,6 +22,7 @@ export default function Filters({ fields, onFilterChange, onReset, filters }: Pr
         <div className="grid grid-cols-3 border rounded-xl m-5 gap-2 p-5 min-w-[1000px] max-w-[1200px] my-0 mx-auto mt-5">
             {fields.map(field => (
                 <select
+                    key={field.id}
                     value={filters[field.id]}
                     onChange={(e) => onFilterChange(field.id, e.target.value)}
                     className="rounded-xl border p-4 cursor-pointer"

@@ -141,3 +141,7 @@
         @apply bg-background text-foreground;
     }
 }
+
+select {
+    @apply text-black dark:text-white;
+}

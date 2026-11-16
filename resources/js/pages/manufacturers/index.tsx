@@ -108,10 +108,10 @@ export default function Index({manufacturers, initialFilters, countries }: props
             />
 
             <h3 className="text-center mt-5">Manufacturers:</h3>
-            <div className='grid gap-4 grid-cols-3 mx-auto my-0 mt-10 mb-6'>
+            <div className='grid gap-4 md:grid-cols-2 lg:grid-cols-3 px-2 mx-auto my-0 mt-10 mb-6'>
                 {
                     manufacturers.data.map(manufacturer => (
-                        <Card className="min-w-[400px]">
+                        <Card className="xxl:min-w-[400px]" key={manufacturer.id}>
                             <CardHeader>
                                 {manufacturer.name}
                             </CardHeader>

@@ -30,6 +30,9 @@ class CarsController extends Controller
             'cars' => $cars,
             'manufacturers' => $manufacturers,
             'dealers' => $dealers,
+            'colors' => config('cars.colors'),
+            'sizes' => config('cars.sizes'),
+            'fuel' => config('cars.fuel'),
             'initialFilters' => $request->only([
                 'manufacturer_id',
                 'dealer_id',
